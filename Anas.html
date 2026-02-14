@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rania ❤️ Anas</title>
+
+<!-- Romantic Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(to bottom, #7a0000, #ff4d6d);
+    color: white;
+    overflow: hidden;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Background hearts & flowers */
+body::before {
+    content: "🌹 ❤️ 🌸 💕 🌺 💖 🌹 ❤️ 🌸 💕 🌺 💖";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    font-size: 36px;
+    opacity: 0.15;
+    animation: bgMove 25s linear infinite;
+}
+
+@keyframes bgMove {
+    from { transform: translate(0,0); }
+    to { transform: translate(-50%,-50%); }
+}
+
+.page {
+    display: none;
+    height: 100vh;
+    padding-top: 90px;
+    position: relative;
+    z-index: 1;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 24px;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* Buttons */
+button {
+    padding: 16px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+    font-family: 'Playfair Display', serif;
+}
+
+button:hover {
+    transform: scale(1.12);
+}
+
+.yes-btn {
+    background: #ff1e56;
+    color: white;
+    box-shadow: 0 0 15px pink;
+}
+
+.no-btn {
+    background: #2b2b2b;
+    color: white;
+}
+
+.music-btn {
+    background: gold;
+    color: #5a0000;
+    box-shadow: 0 0 15px gold;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 26px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+
+    <h1>Anas ❤️</h1>
+
+    <p>
+        From the deepest part of my heart…<br><br>
+
+        I wrote this just for you 🥹💌<br>
+
+        You are not just someone I love…<br>
+        You are my comfort, my smile, my safe place 🌹<br><br>
+
+        So today, with all my feelings, all my dreams,
+        and all my love…<br><br>
+
+        Will you be my Valentine? 💖
+    </p>
+
+    <br>
+
+    <button class="yes-btn" onclick="showYes()">Yes, My Love 💋</button>
+    <button class="no-btn" onclick="showNo()">No 😢</button>
+
+    <br><br>
+
+    <!-- Music Button -->
+    <button class="music-btn" onclick="openMusic()">
+        Our Song 🎵❤️
+    </button>
+
+</div>
+
+
+<!-- YES PAGE -->
+<div id="page2" class="page">
+
+    <h1>My Heart Is Yours 💞</h1>
+
+    <p>
+        You said YES… ❤️<br><br>
+
+        And in that moment,
+        my whole world became brighter ✨<br><br>
+
+        Thank you for being mine 💖<br><br>
+
+        I promise to love you,
+        respect you,
+        and stand beside you… always <br><br>
+
+        A thousand kisses for you 💋💋💋<br><br>
+
+        Forever yours,<br>
+        Rania ❤️
+    </p>
+
+    <h2>💖 💋 🌹 💞 ❤️</h2>
+
+</div>
+
+
+<!-- NO PAGE -->
+<div id="page3" class="page">
+
+    <h1>My Heart Is Crying 💔</h1>
+
+    <p>
+        You said no… 🥺<br><br>
+
+        And my heart felt a little broken 💔<br><br>
+
+        Look… Your baby is crying now 😭👶<br><br>
+
+    </p>
+
+    <div style="font-size:90px;">👶😭💔</div>
+
+</div>
+
+
+<script>
+function showYes() {
+    hideAll();
+    document.getElementById("page2").classList.add("active");
+}
+
+function showNo() {
+    hideAll();
+    document.getElementById("page3").classList.add("active");
+}
+
+function hideAll() {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+}
+
+/* Direct romantic song (Wael Kfoury) */
+function openMusic() {
+    window.open(
+      "https://youtu.be/s8rgDvnvXyE?si=oiiCzAbq1GrAePBk"
+    );
+}
+
+/* Hearts animation */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
